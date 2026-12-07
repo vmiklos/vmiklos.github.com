@@ -59,6 +59,67 @@
 
 <article>
   <div class="article_title">
+    <h1><a href="https://vmiklos.hu/blog/pptp-client-howto-on-linux-on-console.html">pptp client howto on linux on console</a></h1>
+  </div>
+  <div class="article_meta">
+    <p>Posted on: Tue 09 February 2010</p>
+  </div>
+  <div class="article_readtime">
+    <p>Estimated read time: 1 minutes</p>
+  </div>
+  <div class="article_text">
+    <p>So I saw a few howtos on how to set up ms pptp client on linux, but they're mostly about how to click on networkmanager or other guis, so basically they hide the real detail, IOW what config files are actually used.</p>
+<p>First install the necessary packages:</p>
+<div class="highlight"><pre><span></span><code># pacman-g2 -S ppp pptp
+</code></pre></div>
+
+<p>Here is what I have under /etc/ppp:</p>
+<div class="highlight"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="nx">cat</span><span class="w"> </span><span class="nx">chap</span><span class="o">-</span><span class="nx">secrets</span>
+<span class="err">#</span><span class="w"> </span><span class="nx">Secrets</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nx">authentication</span><span class="w"> </span><span class="nx">using</span><span class="w"> </span><span class="nx">CHAP</span>
+<span class="err">#</span><span class="w"> </span><span class="nx">client</span><span class="w">        </span><span class="nx">server</span><span class="w">  </span><span class="nx">secret</span><span class="w">                  </span><span class="nx">IP</span><span class="w"> </span><span class="nx">addresses</span>
+<span class="err">$</span><span class="nx">user</span><span class="w">           </span><span class="nx">PPTP</span><span class="w">    </span><span class="err">$</span><span class="nx">secret</span><span class="w">                 </span><span class="o">*</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code># cat options
+lock
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code># cat options.pptp
+lock
+noauth
+nobsdcomp
+nodeflate
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code># cat peers/$network
+pty &quot;/usr/sbin/pptp $server --nolaunchpppd&quot;
+name &quot;$user&quot;
+file /etc/ppp/options.pptp
+remotename PPTP
+require-mppe-128
+refuse-eap
+ipparam $network
+</code></pre></div>
+
+<p>And to bring up ppp0:</p>
+<div class="highlight"><pre><span></span><code># pon $network debug dump logfd 2 nodetach
+</code></pre></div>
+
+<p>If it works fine, you can just use:</p>
+<div class="highlight"><pre><span></span><code># pon $network
+</code></pre></div>
+
+<p>(Obviously replace $user, $secret, $server and $network with real values.)</p>
+<p>One thing I did not figure out is how to configure it to set the default gateway as well. Right now I use the debug mode, then in the output I see the remote address, finally:</p>
+<div class="highlight"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="nx">route</span><span class="w"> </span><span class="nx">add</span><span class="w"> </span><span class="k">default</span><span class="w"> </span><span class="nx">gw</span><span class="w"> </span><span class="err">$</span><span class="nx">remoteaddr</span>
+</code></pre></div>
+
+<p>Other than that, it works fine - without any damn gui! :)</p>
+  </div>
+</article>
+<hr />
+<article>
+  <div class="article_title">
     <h1><a href="https://vmiklos.hu/blog/darcs-import-on-repo-or-cz.html">darcs import on repo.or.cz</a></h1>
   </div>
   <div class="article_meta">
@@ -317,23 +378,6 @@ sudo<span class="w"> </span>/usr/sbin/postcat<span class="w"> </span>/var/spool/
 2> fprof:profile().
 3> fprof:analyse().</pre></p>
 <p>That makes profiling Erlang programs really easy, once you get used to the output, which is a bit weird for the first time. :)</p>
-  </div>
-</article>
-<hr />
-<article>
-  <div class="article_title">
-    <h1><a href="https://vmiklos.hu/blog/http-head-support-in-darcs-fast-export.html">HTTP head support in darcs-fast-export</a></h1>
-  </div>
-  <div class="article_meta">
-    <p>Posted on: Tue 27 October 2009</p>
-  </div>
-  <div class="article_readtime">
-    <p>Estimated read time: 1 minutes</p>
-  </div>
-  <div class="article_text">
-    <p>Ian <a href="http://bazaar.launchpad.net/~bzr/bzr-fastimport/fastimport.dev/revision/259">merged</a> my work today, so bzr-fastimport (which contains darcs-fast-export) from bzr now has it out of the box.</p>
-<p>This feature is about the following use-case: if you wanted to import a darcs repo to (for example) git, then you had to 'darcs get' the darcs repo first, then import it to git. Now darcs-fast-export can do this without a 'darcs get' if the repo is available via http, reading much less files, resulting less data transfer. :)</p>
-<p>(The trick behind it is that darcs-fast-export reads only the patches, while darcs get reads boths snapshots of the repo and the patches, so a darcs get takes much more time than a darcs-fast-export.)</p>
   </div>
 </article>
 

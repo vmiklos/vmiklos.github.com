@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ## for client-side less
+  <link rel="stylesheet/less" type="text/css" href="https://vmiklos.hu/blog/theme/css/style.less">
+  <script src="http://cdnjs.cloudflare.com/ajax/libs/less.js/1.7.3/less.min.js" type="text/javascript"></script>
+  -->
+  <link rel="stylesheet" type="text/css" href="https://vmiklos.hu/blog/theme/css/style.css">
+  <link rel="stylesheet" type="text/css" href="https://vmiklos.hu/blog/theme/css/pygments.css">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Miklos Vajna">
+  <meta name="description" content="Posts and writings by Miklos Vajna">
+
+  <link href="https://vmiklos.hu/blog/feeds/all.rss.xml" type="application/rss+xml" rel="alternate" title="What is Miklos hacking RSS" />
+
+<link href="https://vmiklos.hu/blog/feeds/collabora-office.rss.xml" type="application/rss+xml" rel="alternate" title="What is Miklos hacking collabora-office Category RSS" />
+
+  <title>
+    What is Miklos hacking
+&ndash; Category: collabora-office  </title>
+
+<script type="text/javascript">
+  var _paq = window._paq || [];
+  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//analytics.vmiklos.hu/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+</head>
+
+<body>
+  <aside>
+    <div id="user_meta">
+      <h2><a href="https://vmiklos.hu/blog">What is Miklos hacking</a></h2>
+      <p></p>
+      <ul>
+        <li><a href="/" target="_blank">Root</a></li>
+        <li><a href="https://www.collaboraonline.com/developer-blogs/" target="_blank">Office Dev Blogs</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <p>
+      <a href="https://vmiklos.hu/blog">Index</a> &brvbar; <a href="https://vmiklos.hu/blog/archives.html">Archives</a>
+      &brvbar; <a href="https://vmiklos.hu/blog/feeds/all.rss.xml">RSS</a>
+&gt; Category: collabora-office
+&brvbar; <a href="https://vmiklos.hu/blog/feeds/collabora-office.rss.xml">RSS</a>
+      </p>
+    </header>
+
+<article>
+  <div class="article_title">
+    <h1><a href="https://vmiklos.hu/blog/sw-merged-paste.html">Merged paste in Collabora Office Writer</a></h1>
+  </div>
+  <div class="article_meta">
+    <p>Posted on: Mon 07 December 2026</p>
+  </div>
+  <div class="article_readtime">
+    <p>Estimated read time: 4 minutes</p>
+  </div>
+  <div class="article_text">
+    <p>Merged paste, or "Paste -&gt; Merge Formatting" on the UI in Writer gives the users a way to paste
+their content that preserves the structure (tables, lists) but not the formatting when pasting from
+an external application to Writer, except some Markdown-like light formatting.</p>
+<h2 id="motivation">Motivation<a class="headerlink" href="#motivation" title="Permanent link">&para;</a></h2>
+<p>Users use Paste in Writer many times in a way that the operation finishes, we provide an updated
+rendering of the document, they notice the inconsistent result (not wanted font color, sans text in
+a serif context, etc) and then they either immediately undo and redo the paste as plain text or they
+select the pasted content and then pick Clear direct formatting.</p>
+<p>If this situation is so frequent, we should make this easier on the UI.</p>
+<h2 id="results-so-far">Results so far<a class="headerlink" href="#results-so-far" title="Permanent link">&para;</a></h2>
+<p>The <a href="https://github.com/CollaboraOnline/online/issues/16219">the issue</a> shows this is currently
+available in Writer and you need to ask for it. In other words, it's not yet available in other
+components and we don't have a setting to make this the default so far. But the followings work:</p>
+<ul>
+<li>The list structure is preserved, but the formatting is now consistent. Before:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/list-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/list-before.png"><figcaption>Merged paste: limiting list properties from RTF, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/list-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/list-after.png"><figcaption>Merged paste: limiting list properties from RTF, after</figcaption></figure></a></p>
+<ul>
+<li>Bullet list levels when copying from Impress to Writer. Source:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-source.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-source.png"><figcaption>Merged paste: bullet list levels from Impress, source</figcaption></figure></a></p>
+<p>Before:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-before.png"><figcaption>Merged paste: bullet list levels from Impress, target, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/list-level-after.png"><figcaption>Merged paste: bullet list levels from Impress, target, after</figcaption></figure></a></p>
+<ul>
+<li>Not losing the char props of content before/after the paste position on merged paste. Pasting
+  normal+bold text in the middle of red text was like this before:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/before-char-props-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/before-char-props-before.png"><figcaption>Merged paste: char props before the paste position, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/before-char-props-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/before-char-props-after.png"><figcaption>Merged paste: char props before the paste position, after</figcaption></figure></a></p>
+<ul>
+<li>Fixing the not inherited red color of pasted content. So if I paste green+bold into red, the
+  result before was:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-pasted-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-pasted-before.png"><figcaption>Merged paste: char props in the pasted content, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-pasted-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-pasted-after.png"><figcaption>Merged paste: char props in the pasted content, after</figcaption></figure></a></p>
+<ul>
+<li>Fixing the not inherited red color of pasted content with multiple pasted paragraphs. So If I
+  pasted green+bold (multiple paragraphs) into red, then result was before:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-pasted-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-pasted-before.png"><figcaption>Merged paste: multi-para char props in the pasted content, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-pasted-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-pasted-after.png"><figcaption>Merged paste: multi-para char props in the pasted content, after</figcaption></figure></a></p>
+<ul>
+<li>Fixing inheriting, so char props from the hint of the paste position is copied to the pasted
+  content. Before:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-from-hint-pasted-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-from-hint-pasted-before.png"><figcaption>Merged paste: char props from hint in the pasted content, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-from-hint-pasted-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/char-props-from-hint-pasted-after.png"><figcaption>Merged paste: char props from hint in the pasted content, after</figcaption></figure></a></p>
+<ul>
+<li>Fixing inheriting, so char props from the hint of the paste position are copied to all paragraphs
+  of the pasted content. Pasting green+bold content, before:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-from-hint-pasted-before.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-from-hint-pasted-before.png"><figcaption>Merged paste: multi-para char props from hint in the pasted content, before</figcaption></figure></a></p>
+<p>After:</p>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-from-hint-pasted-after.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/multi-para-char-props-from-hint-pasted-after.png"><figcaption>Merged paste: multi-para char props from hint in the pasted content, after</figcaption></figure></a></p>
+<ul>
+<li>Adding UI for this in Writer:</li>
+</ul>
+<p><a href="https://share.vmiklos.hu/blog/sw-merged-paste/ui.png"><figure><img src="https://share.vmiklos.hu/blog/sw-merged-paste/ui.png"><figcaption>Merged paste: Writer UI</figcaption></figure></a></p>
+<h2 id="how-is-this-implemented">How is this implemented?<a class="headerlink" href="#how-is-this-implemented" title="Permanent link">&para;</a></h2>
+<p>If you would like to know a bit more about how this works, continue reading... :-)</p>
+<p>As usual, the high-level problem was addressed by a series of small changes:</p>
+<ul>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/f19438dd9174471e4dae4e8287c327b26d75b9c8">cool#16219 engine sw: add an initial merged paste mode</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/eb9ca728e179aab3f51be4d96b02a03e502a1f87">Related: cool#16219 engine sw HTML import: handle hidden text</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/53f951149b96c01dcb8c790f3b1cd5da531409fa">cool#16219 engine sw, merged paste: allow remaining needed character properties</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/1c4ce98584f33c6e9d2b18afa582e680dd1dcc3a">cool#16219 engine sw, merged paste: limit paragraph properties</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/6cb247251617460c25943eada6ca3da88f2bf76f">cool#16219 engine sw, merged paste: limit list properties</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/5142f943dcff6e6599ff7f6e7f9f7448912ef9b4">cool#16219 engine editeng: extend SvxNumberFormat::dumpAsXml()</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/7a6be7c3564c28f35cb844d7c60899f71211efac">cool#16219 engine sw, merged paste: limit list horizontal spacing</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/b7002f07f475ce4eb5cf7309dfe8e59ba21ecd7a">cool#16219 engine sd, RTF export: fix lost bullets of paragraphs</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/d13c1c9ad7a79614921583dad93698660f85eab6">cool#16219 engine sw, merged paste: turn a paragraph style into direct formatting</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/ad2c99e040e2594ca1bb06ffd330ea0b2602ec76">cool#16219 engine sw, merged paste: limit list properties from RTF</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/4e469dbeed73fe82c010ff5f5b02c89650791655">cool#16219 engine sd, RTF export: fix lost list level of paragraphs</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/0c584431377fdc5132432203883e34314f309445">cool#16219 engine sw, merged paste: keep all original char properties</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/d7c804080c57d087ad24dcbb7411d4a6a138ac9f">cool#16219 engine sw, merged paste: inherit char props from target para in pasted content</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/72da9f4c3584a912a2bd16a3977d1617b691c006">cool#16219 engine sw, merged paste: inherit char props in all pasted content</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/5126f06eec75365fd1afd6063d62112d0ccc3b13">cool#16219 engine sw, merged paste: inherit char props from the paste position's hint as well</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/7724d6e4ec839e44ec62bba67fa7912cb8f9fe1d">cool#16219 engine sw, merged paste: inherit char props from the hint in all paras</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/96f9bc572c9b1535e4fd46263c02a5b128360288">cool#16219 browser: add UI to use merged paste</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/fa5a551dc294eb21dc4fc27e234770715dac2fd1">cool#16219 engine sw, merged paste: keep headings from the source format</a></li>
+<li><a href="https://gerrit.collaboraoffice.com/plugins/gitiles/online/+/05ce2019ec8779a79ab742fd7aff13d67d6a3f41">cool#16217 engine sw, merged paste: shift source list level by target list level</a></li>
+</ul>
+<p>Some of the above is also available in <a href="https://speakerdeck.com/vmiklos/sw-training-9-clipboard-2k26">slides
+form</a>.</p>
+<h2 id="want-to-start-using-this">Want to start using this?<a class="headerlink" href="#want-to-start-using-this" title="Permanent link">&para;</a></h2>
+<p>You can get a development edition of Collabora Office for Web 26.04 and try it out yourself right
+now: <a href="https://www.collaboraonline.com/code/">try the development edition</a>.</p>
+  </div>
+</article>
+
+<footer>
+<div id="paginator">
+
+</div>
+</footer>
+
+    <div id="ending_message">
+      <p>&copy; Miklos Vajna. Built using <a href="http://getpelican.com" target="_blank">Pelican</a>. Theme by Giulio Fidente on <a href="https://github.com/gfidente/pelican-svbhack" target="_blank">github</a>. </p>
+    </div>
+  </main>
+</body>
+</html>
